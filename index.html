@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأمين ود الصادق للخدمات الزراعية | ولاية الجزيرة – المناقل</title>
+<meta name="description" content="الأمين ود الصادق للخدمات الزراعية: أسمدة ومبيدات وخدمات زراعية في المناقل، ولاية الجزيرة.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* ===== ألوان الهوية: غيّرها من هنا فقط لتتغير في كل الموقع =====
+     (مأخوذة من صورة الستايل: ذهبي + أسود فحمي + كريمي) */
+  :root{
+    --gold:#c9a227;
+    --gold-dark:#a8841a;
+    --ink:#1c1b19;
+    --ink-2:#2a2825;
+    --cream:#f7f4ee;
+    --cream-2:#efeae0;
+    --line:#e4ddcc;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--ink)}
+  .gold{color:var(--gold)}
+  .btn-gold{background:var(--gold);color:#fff;font-weight:700;transition:background .2s}
+  .btn-gold:hover{background:var(--gold-dark)}
+  .btn-outline{border:1.5px solid var(--gold);color:var(--gold-dark);font-weight:700;transition:all .2s}
+  .btn-outline:hover{background:var(--gold);color:#fff}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .pattern{background-image:
+    linear-gradient(45deg,transparent 48%,rgba(201,162,39,.07) 49%,rgba(201,162,39,.07) 51%,transparent 52%),
+    linear-gradient(-45deg,transparent 48%,rgba(201,162,39,.07) 49%,rgba(201,162,39,.07) 51%,transparent 52%);
+    background-size:44px 44px}
+  .hero{background:
+    linear-gradient(270deg,rgba(28,27,25,.92) 0%,rgba(28,27,25,.75) 55%,rgba(28,27,25,.55) 100%),
+    radial-gradient(circle at 20% 80%,#4a5a2a 0%,transparent 55%),
+    linear-gradient(135deg,#2c3a1c,#1c1b19)}
+  .tab{padding:.6rem 1.1rem;font-weight:700;color:#7a756a;border-bottom:3px solid transparent;cursor:pointer}
+  .tab.active{color:var(--gold-dark);border-color:var(--gold)}
+  select,input,textarea{font-family:inherit}
+  .field{border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;background:#fff;width:100%;outline:none}
+  .field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.2)}
+  .dark-field{background:var(--ink-2);border:1px solid #433f37;color:#fff}
+  .dark-field::placeholder{color:#9a9486}
+  .frame{border:1px solid rgba(201,162,39,.45);outline:1px solid rgba(201,162,39,.25);outline-offset:-10px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;transition:.3s;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:10px;z-index:80;border:1px solid var(--gold)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== الهيدر ===== -->
+<header class="sticky top-0 z-50" style="background:var(--ink);border-bottom:1px solid rgba(201,162,39,.4)">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+    <a href="#home" class="flex items-center gap-3 shrink-0">
+      <img src="logo.png" alt="شعار الأمين ود الصادق" class="h-10 w-auto" onerror="this.style.display='none'">
+      <span class="leading-tight">
+        <span class="block text-white font-extrabold text-sm sm:text-base">الأمين ود الصادق</span>
+        <span class="block text-xs gold">للخدمات الزراعية</span>
+      </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm text-gray-200 font-semibold">
+      <a class="hover:text-[color:var(--gold)]" href="#home">الرئيسية</a>
+      <a class="hover:text-[color:var(--gold)]" href="#listings">منتجاتنا</a>
+      <a class="hover:text-[color:var(--gold)]" href="#services">خدماتنا</a>
+      <a class="hover:text-[color:var(--gold)]" href="#stats">عن الشركة</a>
+      <a class="hover:text-[color:var(--gold)]" href="#contact">تواصل معنا</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="#contact" class="btn-gold rounded-lg px-4 py-2 text-sm">احجز استشارة</a>
+      <button id="menuBtn" class="md:hidden text-white p-2" aria-label="القائمة" aria-expanded="false">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="hidden md:hidden px-4 pb-3 flex-col gap-1 text-gray-200 font-semibold">
+    <a class="py-2" href="#home">الرئيسية</a>
+    <a class="py-2" href="#listings">منتجاتنا</a>
+    <a class="py-2" href="#services">خدماتنا</a>
+    <a class="py-2" href="#stats">عن الشركة</a>
+    <a class="py-2" href="#contact">تواصل معنا</a>
+  </nav>
+</header>
+
+<!-- ===== البانر + شريط البحث ===== -->
+<section id="home" class="hero relative">
+  <div class="max-w-6xl mx-auto px-4 pt-16 pb-36 md:pt-24 md:pb-44">
+    <p class="gold font-semibold mb-3">ولاية الجزيرة – المناقل</p>
+    <h1 class="text-white text-3xl sm:text-5xl font-extrabold leading-snug max-w-2xl">
+      كل ما يحتاجه موسمك الزراعي<br><span class="gold">من الأسمدة والمبيدات</span>
+    </h1>
+    <p class="text-gray-300 mt-5 max-w-xl leading-8">
+      نوفّر مدخلات الإنتاج الزراعي وخدمات الإرشاد لمزارعي المناقل والجزيرة، مع توصيل الطلبات ومتابعة ما بعد الشراء.
+    </p>
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-4 -mt-24 md:-mt-28 relative z-10">
+  <div class="bg-white rounded-2xl shadow-xl p-4 md:p-6" style="border:1px solid var(--line)">
+    <div class="flex gap-2 border-b" style="border-color:var(--line)" id="tabs" role="tablist">
+      <button class="tab active" data-type="all" role="tab">الكل</button>
+      <button class="tab" data-type="سماد" role="tab">أسمدة</button>
+      <button class="tab" data-type="مبيد" role="tab">مبيدات</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-4">
+      <select id="fCity" class="field" aria-label="المنطقة">
+        <option value="">كل المناطق</option>
+        <option>المناقل</option>
+        <option>ولاية الجزيرة</option>
+      </select>
+      <select id="fKind" class="field" aria-label="نوع المنتج">
+        <option value="">كل الأنواع</option>
+        <option>أسمدة نيتروجينية</option>
+        <option>أسمدة مركبة</option>
+        <option>مبيدات حشرية</option>
+        <option>مبيدات أعشاب</option>
+      </select>
+      <select id="fCrop" class="field" aria-label="المحصول">
+        <option value="">كل المحاصيل</option>
+        <option>قمح</option>
+        <option>قطن</option>
+        <option>ذرة</option>
+        <option>خضروات</option>
+      </select>
+      <button id="searchBtn" class="btn-gold rounded-xl py-3">ابحث عن منتج</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== أحدث المنتجات ===== -->
+<section id="listings" class="pattern py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl md:text-3xl font-extrabold">أحدث المنتجات المميزة</h2>
+      <p class="text-gray-600 mt-3">مختارات من أكثر مدخلات الإنتاج طلباً بين المزارعين</p>
+      <p id="count" class="text-sm gold font-semibold mt-2"></p>
+    </div>
+    <div id="grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    <p id="empty" class="hidden text-center text-gray-600 py-12">لا توجد منتجات مطابقة. غيّر خيارات البحث أو
+      <a href="#contact" class="gold font-bold underline">اطلب استشارة</a>.</p>
+  </div>
+</section>
+
+<!-- ===== الخدمات ===== -->
+<section id="services" class="py-16 md:py-20" style="background:var(--cream-2)">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl md:text-3xl font-extrabold">خدماتنا الزراعية</h2>
+      <p class="text-gray-600 mt-3">حلول متكاملة من اختيار المنتج حتى الحقل</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="card p-6 flex gap-4 items-start">
+        <svg class="shrink-0" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.5"><path d="M3 21h18M6 21v-6M10 21V9M14 21v-4M18 21V5"/><path d="M4 8l4-3 4 2 6-4"/></svg>
+        <div><h3 class="font-extrabold text-lg">توريد الأسمدة والمبيدات</h3>
+        <p class="text-gray-600 text-sm leading-7 mt-1">منتجات أصلية بعبوات مختلفة تناسب المساحات الصغيرة والكبيرة.</p></div>
+      </div>
+      <div class="card p-6 flex gap-4 items-start">
+        <svg class="shrink-0" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.5"><path d="M21 15a3 3 0 01-3 3H8l-5 3V6a3 3 0 013-3h12a3 3 0 013 3z"/><path d="M8 9h8M8 13h5"/></svg>
+        <div><h3 class="font-extrabold text-lg">إرشاد زراعي واستشارات</h3>
+        <p class="text-gray-600 text-sm leading-7 mt-1">نوصي بنوع السماد والجرعة والموعد المناسب حسب المحصول والتربة.</p></div>
+      </div>
+      <div class="card p-6 flex gap-4 items-start">
+        <svg class="shrink-0" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.5"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+        <div><h3 class="font-extrabold text-lg">توصيل إلى المزرعة</h3>
+        <p class="text-gray-600 text-sm leading-7 mt-1">نوصّل الطلبات داخل المناقل ومناطق الجزيرة القريبة في الموعد المتفق عليه.</p></div>
+      </div>
+      <div class="card p-6 flex gap-4 items-start">
+        <svg class="shrink-0" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.5"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <div><h3 class="font-extrabold text-lg">متابعة بعد البيع</h3>
+        <p class="text-gray-600 text-sm leading-7 mt-1">نتابع نتائج الاستخدام ونعدّل الخطة إذا احتاج المحصول إلى ذلك.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الأرقام ===== -->
+<section id="stats" class="py-14" style="background:var(--ink)">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="frame rounded-lg py-10 px-4 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+      <!-- عدّل الأرقام حسب بيانات شركتك الحقيقية -->
+      <div><div class="text-5xl font-extrabold gold" data-count="10" data-prefix="+">0</div><div class="text-white font-bold mt-2">سنوات خبرة</div><p class="text-gray-400 text-sm mt-1">في خدمة المزارعين</p></div>
+      <div><div class="text-5xl font-extrabold gold" data-count="500" data-prefix="+">0</div><div class="text-white font-bold mt-2">مزارع نخدمه</div><p class="text-gray-400 text-sm mt-1">في المناقل والجزيرة</p></div>
+      <div><div class="text-5xl font-extrabold gold" data-count="50" data-prefix="+">0</div><div class="text-white font-bold mt-2">صنف متوفر</div><p class="text-gray-400 text-sm mt-1">أسمدة ومبيدات</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== نموذج الاستشارة ===== -->
+<section id="contact" class="py-16 md:py-20">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="frame rounded-lg p-6 md:p-10 text-center" style="background:var(--ink)">
+      <h2 class="text-white text-2xl md:text-3xl font-extrabold leading-snug">هل تبحث عن المنتج المناسب لمحصولك؟<br>احصل على استشارة زراعية مجانية</h2>
+      <p class="text-gray-300 mt-3">اكتب طلبك وسنرد عليك عبر واتساب.</p>
+      <form id="form" class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-6 text-right" novalidate>
+        <input id="name" class="field dark-field" placeholder="الاسم الكامل" required>
+        <input id="phone" class="field dark-field" placeholder="رقم الهاتف" inputmode="tel" required>
+        <select id="product" class="field dark-field md:col-span-2" aria-label="المنتج"></select>
+        <textarea id="msg" rows="3" class="field dark-field md:col-span-2" placeholder="الكمية، المحصول، أو أي تفاصيل أخرى (اختياري)"></textarea>
+        <p id="err" class="text-red-400 text-sm md:col-span-2 hidden">أدخل الاسم ورقم الهاتف لإرسال الطلب.</p>
+        <button type="submit" class="btn-gold rounded-xl py-3 md:col-span-2">أرسل الطلب عبر واتساب</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الفوتر ===== -->
+<footer style="background:var(--ink);border-top:3px solid var(--gold)" class="text-gray-300">
+  <div class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div>
+      <div class="flex items-center gap-3 mb-3">
+        <img src="logo.png" alt="شعار الشركة" class="h-10 w-auto" onerror="this.style.display='none'">
+        <span class="text-white font-extrabold">الأمين ود الصادق للخدمات الزراعية</span>
+      </div>
+      <p class="text-sm leading-7">أسمدة ومبيدات وخدمات زراعية لمزارعي ولاية الجزيرة.</p>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-3">روابط سريعة</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#listings" class="hover:text-[color:var(--gold)]">منتجاتنا</a></li>
+        <li><a href="#services" class="hover:text-[color:var(--gold)]">خدماتنا</a></li>
+        <li><a href="#stats" class="hover:text-[color:var(--gold)]">عن الشركة</a></li>
+        <li><a href="#contact" class="hover:text-[color:var(--gold)]">اطلب استشارة</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-3">تواصل معنا</h4>
+      <ul class="space-y-2 text-sm">
+        <li>العنوان: المناقل، ولاية الجزيرة</li>
+        <li>الهاتف: <a dir="ltr" href="tel:+249123124288" class="gold">+249 123 124 288</a></li>
+        <li><a id="waFooter" target="_blank" rel="noopener" class="gold font-bold">راسلنا على واتساب</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t text-center text-xs py-4" style="border-color:#3a3730">جميع الحقوق محفوظة © <span id="yr"></span> الأمين ود الصادق للخدمات الزراعية</div>
+</footer>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+/* ===== بيانات الشركة (عدّلها هنا) ===== */
+const WA_NUMBER = "249123124288";            // بدون + أو أصفار
+const COMPANY   = "الأمين ود الصادق للخدمات الزراعية";
+
+/* المنتجات: الاسم، النوع (سماد/مبيد)، الصنف، المنطقة، العبوة، السعر، المحاصيل
+   السعر "حسب الطلب" لحين إضافة الأسعار الفعلية */
+const PRODUCTS = [
+  { id:1, name:"أسمدة نيتروجينية (يوريا)", type:"سماد", kind:"أسمدة نيتروجينية", city:"المناقل", pack:"عبوات حسب الطلب", price:"السعر حسب الطلب", crops:["قمح","ذرة","خضروات"], badge:"جديد", tone:"#3f5a2a" },
+  { id:2, name:"أسمدة مركبة (NPK)",        type:"سماد", kind:"أسمدة مركبة",     city:"ولاية الجزيرة", pack:"عبوات حسب الطلب", price:"السعر حسب الطلب", crops:["قطن","قمح","خضروات"], badge:"حصري", tone:"#5a6b2a" },
+  { id:3, name:"مبيدات حشرية",            type:"مبيد", kind:"مبيدات حشرية",   city:"المناقل", pack:"عبوات حسب الطلب", price:"السعر حسب الطلب", crops:["قطن","خضروات"], badge:"جديد", tone:"#7a5a1a" },
+  { id:4, name:"مبيدات أعشاب",            type:"مبيد", kind:"مبيدات أعشاب",   city:"ولاية الجزيرة", pack:"عبوات حسب الطلب", price:"السعر حسب الطلب", crops:["قمح","ذرة"], badge:"موصى به", tone:"#4a4a2a" }
+];
+
+const icon = {
+  "سماد":'<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2"><path d="M6 8h12l1 12H5zM9 8V5h6v3"/><path d="M12 12v4M10 14h4"/></svg>',
+  "مبيد":'<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2"><path d="M9 3h6v3H9zM8 6h8l1 4v11H7V10z"/><path d="M10 14h4M10 17h4"/></svg>'
+};
+
+const $ = s => document.querySelector(s);
+const grid = $("#grid");
+let activeType = "all";
+
+function waLink(text){ return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`; }
+
+function render(list){
+  grid.innerHTML = list.map(p => `
+    <article class="card shadow-sm">
+      <div class="relative h-44 flex items-center justify-center" style="background:linear-gradient(135deg,${p.tone},#1c1b19)">
+        ${icon[p.type]}
+        <span class="absolute top-3 left-3 text-xs font-bold rounded-full px-3 py-1" style="background:var(--gold);color:#fff">${p.badge}</span>
+      </div>
+      <div class="p-5">
+        <h3 class="font-extrabold text-lg">${p.name}</h3>
+        <p class="gold font-extrabold text-xl mt-1">${p.price}</p>
+        <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-gray-600 mt-3">
+          <span>الصنف: ${p.kind}</span>
+          <span>العبوة: ${p.pack}</span>
+          <span>المنطقة: ${p.city}</span>
+        </div>
+        <p class="text-sm text-gray-600 mt-1">المحاصيل: ${p.crops.join("، ")}</p>
+        <div class="grid grid-cols-2 gap-2 mt-4">
+          <button class="btn-outline rounded-lg py-2" data-reserve="${p.id}">احجز الآن</button>
+          <a class="btn-outline rounded-lg py-2 text-center" target="_blank" rel="noopener"
+             href="${waLink(`السلام عليكم، أريد الاستفسار عن: ${p.name} (${COMPANY})`)}">واتساب</a>
+        </div>
+      </div>
+    </article>`).join("");
+  $("#empty").classList.toggle("hidden", list.length > 0);
+  $("#count").textContent = list.length ? `يعرض ${list.length} من ${PRODUCTS.length} منتجات` : "";
+}
+
+function filter(){
+  const city = $("#fCity").value, kind = $("#fKind").value, crop = $("#fCrop").value;
+  render(PRODUCTS.filter(p =>
+    (activeType === "all" || p.type === activeType) &&
+    (!city || p.city === city) && (!kind || p.kind === kind) && (!crop || p.crops.includes(crop))
+  ));
+}
+
+/* تبويبات + فلاتر فورية */
+document.querySelectorAll("#tabs .tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll("#tabs .tab").forEach(x => x.classList.remove("active"));
+  t.classList.add("active"); activeType = t.dataset.type; filter();
+}));
+["#fCity","#fKind","#fCrop"].forEach(s => $(s).addEventListener("change", filter));
+$("#searchBtn").addEventListener("click", () => { filter(); $("#listings").scrollIntoView(); });
+
+/* قائمة الحجز */
+$("#product").innerHTML = '<option value="">اختر المنتج المطلوب</option>' +
+  PRODUCTS.map(p => `<option value="${p.id}">${p.name}</option>`).join("") +
+  '<option value="other">منتج آخر / استشارة عامة</option>';
+
+/* زر احجز: ينقل للنموذج ويختار المنتج تلقائياً */
+grid.addEventListener("click", e => {
+  const b = e.target.closest("[data-reserve]"); if(!b) return;
+  $("#product").value = b.dataset.reserve;
+  $("#contact").scrollIntoView();
+  setTimeout(() => $("#name").focus({preventScroll:true}), 500);
+  toast("تم اختيار المنتج، أكمل بياناتك");
+});
+
+/* إرسال النموذج إلى واتساب */
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#name").value.trim(), phone = $("#phone").value.trim();
+  const ok = name && phone.replace(/\D/g,"").length >= 7;
+  $("#err").classList.toggle("hidden", !!ok);
+  if(!ok) return;
+  const sel = $("#product"), label = sel.value ? sel.options[sel.selectedIndex].text : "لم يحدد";
+  const text = `السلام عليكم، أرغب في استشارة / حجز.\nالاسم: ${name}\nالهاتف: ${phone}\nالمنتج: ${label}\nالتفاصيل: ${$("#msg").value.trim() || "—"}`;
+  window.open(waLink(text), "_blank", "noopener");
+});
+
+/* عدّاد الأرقام عند الظهور */
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if(!en.isIntersecting) return; io.unobserve(en.target);
+  const el = en.target, end = +el.dataset.count, pre = el.dataset.prefix || "";
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(reduce){ el.textContent = pre + end; return; }
+  const t0 = performance.now();
+  (function step(t){ const k = Math.min((t-t0)/1200,1); el.textContent = pre + Math.round(end*k); if(k<1) requestAnimationFrame(step); })(t0);
+}), {threshold:.4});
+document.querySelectorAll("[data-count]").forEach(el => io.observe(el));
+
+/* قائمة الجوال */
+$("#menuBtn").addEventListener("click", e => {
+  const m = $("#mobileNav"); m.classList.toggle("hidden"); m.classList.toggle("flex");
+  e.currentTarget.setAttribute("aria-expanded", !m.classList.contains("hidden"));
+});
+$("#mobileNav").addEventListener("click", e => { if(e.target.tagName==="A"){ $("#mobileNav").classList.add("hidden"); $("#mobileNav").classList.remove("flex"); } });
+
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+
+$("#waFooter").href = waLink(`السلام عليكم، أريد الاستفسار عن خدمات ${COMPANY}`);
+$("#yr").textContent = new Date().getFullYear();
+render(PRODUCTS);
+</script>
+</body>
+</html>
